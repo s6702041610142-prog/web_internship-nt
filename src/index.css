@@ -1,39 +1,197 @@
-*, *::before, *::after {
+/* hallmark: v2.0.0 | genre: modern-minimal | theme: ink-telemetry | shape: workbench | unslop: 9-pass */
+/* critique: replaced multi-hue orange/cyan/purple slop, uppercase tracked eyebrows, emoji icons, and floating orbit dots with a single Ink neutral ramp (dark & light modes), one signal amber accent, sentence-case hierarchy, and an interactive research telemetry console */
+/* airy pass: opened vertical rhythm, softened borders, reduced box density */
+
+:root {
+  /* Fonts (Hallmark Floor #1 & Unslop Type) */
+  --font-sans: 'Inter', 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Dark Ink Neutral Ramp (Unslop Tokens - Dark Ink) */
+  --bg-deep: #07080d;
+  --bg-page: #0b0d14;
+  --bg-nav: rgba(11, 13, 20, 0.84);
+  --surface-card: #11141c;
+  --surface-raised: #1a1e28;
+  --surface-hover: #202532;
+  --surface-tint: rgba(238, 240, 245, 0.04);
+
+  /* Hairlines & Borders (6% to 10% primary text opacity) */
+  --border-hairline: rgba(238, 240, 245, 0.06);
+  --border-strong: rgba(238, 240, 245, 0.12);
+  --highlight-top: rgba(255, 255, 255, 0.08);
+  --shadow-card: none;
+
+  /* Three Text Roles (Unslop Color #3) */
+  --text-primary: #eef0f5;
+  --text-secondary: #a3a9b8;
+  --text-muted: #7a8296;
+  --text-on-light: #0b0d14;
+
+  /* Single Signal Accent & Semantic Tokens */
+  --accent: #f59e0b;
+  --accent-muted: rgba(245, 158, 11, 0.12);
+  --accent-border: rgba(245, 158, 11, 0.28);
+  --status-positive: #4cc38a;
+  --status-positive-bg: rgba(76, 195, 138, 0.12);
+  --logo-badge-bg: #eef0f5;
+
+  /* Layout & 4px Spacing Scale */
+  --container-max: 1160px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Airy vertical rhythm (4px grid) */
+  --space-section: 128px;
+  --space-section-sm: 88px;
+  --space-card: 28px;
+  --space-gap: 24px;
+
+  /* Nested Radii (Unslop Details #1) */
+  --radius-panel: 20px;
+  --radius-card: 14px;
+  --radius-control: 8px;
+  --radius-tag: 6px;
+}
+
+:root[data-theme='light'] {
+  /* Light Ink Neutral Ramp (Unslop Tokens - Light Ink) */
+  --bg-deep: #eef1f6;
+  --bg-page: #f5f7fa;
+  --bg-nav: rgba(245, 247, 250, 0.88);
+  --surface-card: #ffffff;
+  --surface-raised: #eceff4;
+  --surface-hover: #e2e7ef;
+  --surface-tint: rgba(17, 24, 39, 0.04);
+
+  --border-hairline: rgba(17, 24, 39, 0.06);
+  --border-strong: rgba(17, 24, 39, 0.12);
+  --highlight-top: rgba(255, 255, 255, 0.6);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.05);
+
+  --text-primary: #111827;
+  --text-secondary: #4b5565;
+  --text-muted: #6b7487;
+  --text-on-light: #ffffff;
+
+  /* Darker shade of amber on light surface to guarantee >4.5:1 contrast (Unslop Color #7) */
+  --accent: #b45309;
+  --accent-muted: rgba(180, 83, 9, 0.1);
+  --accent-border: rgba(180, 83, 9, 0.25);
+  --status-positive: #16a34a;
+  --status-positive-bg: rgba(22, 163, 74, 0.1);
+  --logo-badge-bg: #eceff4;
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-:root {
-  --bg: #0a0a0a;
-  --bg2: #111116;
-  --bg3: #16161c;
-  --card: #13131a;
-  --border: rgba(255, 255, 255, 0.08);
-  --border2: rgba(255, 255, 255, 0.14);
-  --orange: #FF6B1A;
-  --orange2: #FF8C42;
-  --cyan: #00D4CC;
-  --text1: #F0EFE8;
-  --text2: #9B9A93;
-  --text3: #5C5B56;
-  --purple: #8B5CF6;
+html,
+body {
+  overflow-x: clip;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  font-family: 'Space Grotesk', sans-serif;
-  background: var(--bg);
-  color: var(--text1);
-  overflow-x: hidden;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
   min-height: 100vh;
+  transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-@keyframes pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.5; transform: scale(0.8); }
+/* Instant keyboard focus ring (Hallmark Floor #6, Unslop Details) */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  transition: none;
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
+button,
+a {
+  font-family: var(--font-sans);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Animate UI–inspired theme crossfade (View Transitions API) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+  animation-timing-function: var(--ease-out);
+  animation-fill-mode: both;
+}
+
+::view-transition-old(root) {
+  animation-name: vt-fade-out;
+}
+
+::view-transition-new(root) {
+  animation-name: vt-fade-in;
+}
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* NK Studio–inspired scroll reveal. Hidden (opacity 0 + offset) only when
+   scripting is active AND the element has not yet entered the viewport; with
+   scripting off, content stays visible. Reduced-motion is handled in JS by the
+   hook and this media block is a guarantee. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out);
+}
+
+.js .reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal,
+  .js .reveal.is-revealed {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Reduced motion fallback (Hallmark Floor #7, Taste-Skill #5) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

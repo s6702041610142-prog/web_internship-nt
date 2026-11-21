@@ -1,81 +1,343 @@
-.nav {
+.header {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 100;
+  background-color: var(--bg-nav);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.nav {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 32px;
+  height: 60px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 32px;
-  height: 56px;
-  background: rgba(10, 10, 10, 0.85);
-  backdrop-filter: blur(12px);
-  border-bottom: 0.5px solid var(--border);
+  gap: 16px;
 }
 
-.logo {
-  display: flex;
+.brand {
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text1);
+  gap: 12px;
+  text-decoration: none;
+  color: var(--text-primary);
 }
 
-.logoIcon {
-  width: 30px;
-  height: 30px;
-  border-radius: 7px;
-  background: var(--orange);
-  display: flex;
+.brandMark {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-tag);
+  background-color: var(--surface-raised);
+  border: 1px solid var(--border-strong);
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 11px;
-  font-weight: 700;
-  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.brandName {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--text-primary);
 }
 
 .links {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 4px;
   list-style: none;
 }
 
 .link {
-  background: none;
+  background: transparent;
   border: none;
-  color: var(--text2);
-  font-size: 13px;
+  color: var(--text-secondary);
+  font-size: 14px;
   font-weight: 400;
+  line-height: 20px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: var(--radius-control);
   cursor: pointer;
-  font-family: inherit;
-  transition: color 0.2s;
-  padding: 0;
+  transition: color 160ms var(--ease-out), background-color 160ms var(--ease-out);
 }
 
 .link:hover {
-  color: var(--text1);
+  color: var(--text-primary);
+  background-color: var(--surface-tint);
+}
+
+/* Active section highlight in the one-page nav */
+.linkActive,
+.linkActive:hover {
+  color: var(--text-primary);
+  background-color: var(--surface-tint);
+}
+
+/* Animate UI–inspired rolling text on language swap */
+.rollText {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+  animation: roll-in 220ms var(--ease-out);
+}
+
+@keyframes roll-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rollText {
+    animation: none;
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toggleBtn {
+  height: 36px;
+  padding: 0 10px;
+  border-radius: var(--radius-control);
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+}
+
+.toggleBtn:hover {
+  border-color: var(--border-strong);
+  background-color: var(--surface-raised);
+}
+
+.langActive {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.langMuted {
+  color: var(--text-muted);
+}
+
+.langDivider {
+  color: var(--text-muted);
+}
+
+.iconBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-control);
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out),
+    background-color 160ms var(--ease-out);
+}
+
+.iconBtn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+  background-color: var(--surface-raised);
+}
+
+/* Theme icon spin on swap */
+.themeIcon {
+  animation: icon-spin 300ms var(--ease-out) both;
+}
+
+@keyframes icon-spin {
+  from {
+    transform: rotate(-30deg) scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: rotate(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .themeIcon {
+    animation: none;
+  }
 }
 
 .cta {
-  background: var(--orange);
-  color: #fff;
-  border: none;
-  padding: 8px 18px;
-  border-radius: 6px;
-  font-size: 13px;
-  font-weight: 600;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: var(--radius-control);
+  background-color: var(--text-primary);
+  color: var(--text-on-light);
+  border: 1px solid transparent;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
   cursor: pointer;
-  font-family: inherit;
-  transition: background 0.2s;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  transition: opacity 160ms var(--ease-out), transform 140ms var(--ease-out);
+}
+
+.cta::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -70%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  transition: left 160ms var(--ease-out);
+  pointer-events: none;
+}
+
+.cta:hover::before {
+  left: 120%;
 }
 
 .cta:hover {
-  background: var(--orange2);
+  opacity: 0.92;
 }
 
-@media (max-width: 600px) {
-  .links { display: none; }
+.cta:active {
+  transform: scale(0.98);
+}
+
+.menuBtn {
+  display: none;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-control);
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-secondary);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+
+.menuBtn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.mobileMenu {
+  border-top: 1px solid var(--border-hairline);
+  background-color: var(--bg-page);
+  padding: 12px 24px 16px;
+  animation: menu-slide 200ms var(--ease-out) both;
+}
+
+@keyframes menu-slide {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobileMenu {
+    animation: none;
+  }
+}
+
+.mobileLinks {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mobileLink {
+  width: 100%;
+  text-align: left;
+  height: 40px;
+  padding: 0 12px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-control);
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 400;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  transition: color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+}
+
+.mobileLink:hover {
+  color: var(--text-primary);
+  background-color: var(--surface-card);
+}
+
+@media (max-width: 860px) {
+  .nav {
+    padding: 0 24px;
+  }
+  .links {
+    display: none;
+  }
+  .menuBtn {
+    display: inline-flex;
+  }
+}
+
+/* Animated-nav behavior: slide the fixed bar up out of view when the user
+   scrolls down, and bring it back when they scroll up. Transform/opacity
+   only, so it stays cheap and reduced-motion friendly. */
+.header {
+  transition: transform 260ms var(--ease-out);
+}
+
+.headerCollapsed {
+  transform: translateY(-100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header {
+    transition: none;
+  }
 }

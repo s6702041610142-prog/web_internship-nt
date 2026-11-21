@@ -1,0 +1,117 @@
+.button {
+  position: relative;
+  width: 136px;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface-card);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  text-align: center;
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 200ms var(--ease-out), opacity 200ms var(--ease-out);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Label sits inside, translated to the left by 1/4 of itself; on hover it
+   slides out and fades, replaced by the arrow layout. */
+.label {
+  display: inline-block;
+  transform: translateX(4px);
+  transition: transform 300ms var(--ease-out), opacity 300ms var(--ease-out);
+}
+
+/* The arrow row: hidden until hover, when it slides into place. */
+.arrowGroup {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--text-on-light);
+  opacity: 0;
+  transition: opacity 300ms var(--ease-out);
+}
+
+.arrowGroup span {
+  transition: none;
+}
+
+/* The expanding primary blob that sweeps across on hover. Hidden by default so
+   it never overlaps the label text; it fades in only when the pointer hovers. */
+.blob {
+  position: absolute;
+  top: 26%;
+  right: 14%;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background-color: var(--accent);
+  opacity: 0;
+  transition: top 300ms var(--ease-out), right 300ms var(--ease-out),
+    width 300ms var(--ease-out), height 300ms var(--ease-out),
+    border-radius 300ms var(--ease-out), opacity 200ms var(--ease-out);
+  pointer-events: none;
+}
+
+.button:hover {
+  color: var(--text-primary);
+}
+
+.button:hover .label {
+  transform: translateX(48px);
+  opacity: 0;
+}
+
+.button:hover .arrowGroup {
+  opacity: 1;
+}
+
+.button:hover .blob {
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  opacity: 1;
+}
+
+/* Shrink slightly on press, a standard tactile cue. */
+.button:active {
+  transform: scale(0.98);
+}
+
+/* Keyboard focus: inherited global :focus-visible applies an outline. */
+.button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .label,
+  .arrowGroup,
+  .blob {
+    transition: none !important;
+  }
+  .button:hover .label {
+    transform: none;
+    opacity: 1;
+  }
+  .button:hover .arrowGroup {
+    opacity: 0;
+  }
+  /* Keep the sweep blob hidden on hover too, so no motion is implied. */
+  .button:hover .blob {
+    opacity: 0;
+  }
+}
