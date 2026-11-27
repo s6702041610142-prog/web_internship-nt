@@ -137,6 +137,8 @@ export default function Hero() {
           <div className={styles.profileRow}>
             <img
               src="/images/profile.jpg"
+              width="516"
+              height="682"
               alt="Teerapol Aeamsa-ard"
               className={styles.avatar}
             />

@@ -4,7 +4,7 @@
 
 ```bash
 # 1. เข้าโฟลเดอร์
-cd teerapol-portfolio
+cd web_resume
 
 # 2. ติดตั้ง dependencies
 npm install
@@ -38,13 +38,21 @@ src/
 ├── About.module.css
 ├── Timeline.jsx      # 8-week journey timeline
 ├── Timeline.module.css
-├── Research.jsx      # 3 research areas
+├── Research.jsx      # research tracks, pipeline diagram, other projects
 ├── Research.module.css
 ├── Skills.jsx        # tools & tech grid
-└── Skills.module.css
+├── Skills.module.css
+├── Gallery.jsx       # lab photos with full-size modal
+├── Gallery.module.css
+├── AppContext.jsx    # language (EN/TH) and theme (dark/light) state
+├── useReveal.js      # scroll-reveal hook
+├── InteractiveHoverButton.jsx
+└── InteractiveHoverButton.module.css
 ```
+
+Content (text, dates, links) lives inline in each component. Thai and English strings sit side by side in `{ en, th }` objects.
 
 ## Tech Stack
 - React 18 + Vite 5
 - CSS Modules (no extra CSS framework)
-- Space Grotesk font via Google Fonts
+- Fonts via Google Fonts: Inter, IBM Plex Sans Thai, JetBrains Mono

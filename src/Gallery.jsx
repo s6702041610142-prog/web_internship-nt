@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useApp } from './AppContext'
 import useReveal from './useReveal'
 import styles from './Gallery.module.css'
@@ -8,6 +8,8 @@ const photos = [
     id: 1,
     alt: 'National Telecom Innovation Center server rack infrastructure',
     image: '/images/server-rack.jpg',
+    width: 383,
+    height: 680,
     title: {
       en: 'On-premises GPU & simulation server rack',
       th: 'ตู้แร็คเซิร์ฟเวอร์ GPU และระบบจำลองการประมวลผลภายในองค์กร',
@@ -21,6 +23,8 @@ const photos = [
     id: 2,
     alt: 'Local AI workstation and model benchmarking environment',
     image: '/images/ai-workstation.jpg',
+    width: 1050,
+    height: 1400,
     title: {
       en: 'AI benchmarking & Ollama workstation',
       th: 'เวิร์กสเตชันสำหรับทดสอบประสิทธิภาพโมเดล AI และระบบ Ollama',
@@ -34,6 +38,8 @@ const photos = [
     id: 3,
     alt: 'Data center and simulation laboratory at National Telecom',
     image: '/images/lab.jpg',
+    width: 1477,
+    height: 1108,
     title: {
       en: 'Innovation Center research laboratory',
       th: 'ห้องปฏิบัติการวิจัยและดาต้าเซ็นเตอร์ ศูนย์นวัตกรรม NT',
@@ -50,6 +56,22 @@ export default function Gallery() {
   const { lang } = useApp()
   const headerRef = useReveal()
   const gridRef = useReveal()
+
+  const closeBtnRef = useRef(null)
+  const photoBtnRefs = useRef({})
+  const openPhotoIdRef = useRef(null)
+
+  // Focus management: focus the close button when the modal opens, and
+  // return focus to the photo button that opened it when it closes.
+  useEffect(() => {
+    if (selected) {
+      openPhotoIdRef.current = selected.id
+      closeBtnRef.current?.focus()
+    } else if (openPhotoIdRef.current) {
+      photoBtnRefs.current[openPhotoIdRef.current]?.focus()
+      openPhotoIdRef.current = null
+    }
+  }, [selected])
 
   useEffect(() => {
     if (!selected) return
@@ -81,9 +103,14 @@ export default function Gallery() {
             className={styles.frame}
             onClick={() => setSelected(photo)}
             aria-label={photo.title[lang]}
+            ref={(el) => {
+              photoBtnRefs.current[photo.id] = el
+            }}
           >
             <img
               src={photo.image}
+              width={photo.width}
+              height={photo.height}
               alt={photo.alt}
               loading="lazy"
               className={styles.image}
@@ -109,6 +136,7 @@ export default function Gallery() {
               <button
                 type="button"
                 className={styles.closeBtn}
+                ref={closeBtnRef}
                 onClick={() => setSelected(null)}
               >
                 <kbd className={styles.keycap}>Esc</kbd>
@@ -117,6 +145,8 @@ export default function Gallery() {
             </div>
             <img
               src={selected.image}
+              width={selected.width}
+              height={selected.height}
               alt={selected.alt}
               className={styles.modalImage}
             />

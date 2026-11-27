@@ -11,6 +11,13 @@ const groups = [
     { name: 'Llama 4 Scout', logo: '/icons/meta.svg' },
     { name: 'Gemma 3', logo: '/icons/google.svg' },
     { name: 'Qwen 3.5' },
+    { name: 'BGE-M3' },
+    { name: 'Qdrant', logo: '/icons/qdrant.svg' },
+  ]},
+  { label: { en: 'DevOps & deployment', th: 'DevOps และการ deploy' }, items: [
+    { name: 'Docker', logo: '/icons/docker.svg' },
+    { name: 'Git', logo: '/icons/git.svg' },
+    { name: 'Nginx', logo: '/icons/nginx.svg' },
   ]},
   { label: { en: 'Languages', th: 'ภาษาโปรแกรม' }, items: [
     { name: 'Python', logo: '/icons/python.svg' },

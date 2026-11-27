@@ -5,6 +5,7 @@ import styles from './Navbar.module.css'
 const navItems = [
   { id: 'research', en: 'Research', th: 'งานวิจัย' },
   { id: 'timeline', en: 'Experience', th: 'ประสบการณ์' },
+  { id: 'gallery', en: 'Gallery', th: 'แกลเลอรี' },
   { id: 'skills', en: 'Skills', th: 'ทักษะ' },
   { id: 'about', en: 'Contact', th: 'ติดต่อ' },
 ]
@@ -43,6 +44,16 @@ export default function Navbar() {
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
+
+  // Close the mobile menu when the Escape key is pressed.
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setMenuOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [menuOpen])
 
   const scrollTo = (id) => {
     setMenuOpen(false)
@@ -169,6 +180,7 @@ export default function Navbar() {
             className={styles.menuBtn}
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
             aria-label="Toggle navigation menu"
           >
             <svg
@@ -200,7 +212,7 @@ export default function Navbar() {
       </nav>
 
       {menuOpen && (
-        <div className={styles.mobileMenu}>
+        <div id="mobile-menu" className={styles.mobileMenu}>
           <ul className={styles.mobileLinks}>
             {navItems.map((item) => (
               <li key={item.id}>

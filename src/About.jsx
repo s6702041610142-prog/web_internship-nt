@@ -67,6 +67,8 @@ export default function About() {
             <div className={styles.orgIdentity}>
               <img
                 src="/images/profile.jpg"
+                width="516"
+                height="682"
                 alt="Teerapol Aeamsa-ard"
                 className={styles.contactAvatar}
               />
@@ -139,7 +141,13 @@ export default function About() {
           <div className={styles.dossierHeader}>
             <div className={styles.orgIdentity}>
               <div className={styles.logoBadge}>
-                <img src="/nt.svg" alt="National Telecom PCL" className={styles.ntLogo} />
+                <img
+                  src="/nt.svg"
+                  width="512"
+                  height="331"
+                  alt="National Telecom PCL"
+                  className={styles.ntLogo}
+                />
               </div>
               <div>
                 <div className={styles.orgName}>
@@ -188,6 +196,8 @@ export default function About() {
               <div className={styles.kmutnbBadge}>
                 <img
                   src="/images/kmutnb.png"
+                  width="250"
+                  height="246"
                   alt="KMUTNB Emblem"
                   className={styles.kmutnbLogo}
                 />

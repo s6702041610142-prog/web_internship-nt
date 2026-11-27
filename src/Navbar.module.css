@@ -325,6 +325,16 @@
   }
 }
 
+/* Small phones: keep the language toggle, theme toggle and menu button
+   on screen by dropping the wordmark and the Resume button (both remain
+   in the Hero and Contact sections). */
+@media (max-width: 560px) {
+  .brandName,
+  .cta {
+    display: none;
+  }
+}
+
 /* Animated-nav behavior: slide the fixed bar up out of view when the user
    scrolls down, and bring it back when they scroll up. Transform/opacity
    only, so it stays cheap and reduced-motion friendly. */
