@@ -3,10 +3,10 @@ import { useApp } from './AppContext'
 import styles from './Navbar.module.css'
 
 const navItems = [
-  { id: 'research', en: 'Research', th: 'งานวิจัย' },
   { id: 'timeline', en: 'Experience', th: 'ประสบการณ์' },
-  { id: 'gallery', en: 'Gallery', th: 'แกลเลอรี' },
+  { id: 'research', en: 'Projects', th: 'โปรเจกต์' },
   { id: 'skills', en: 'Skills', th: 'ทักษะ' },
+  { id: 'education', en: 'Education', th: 'การศึกษา' },
   { id: 'about', en: 'Contact', th: 'ติดต่อ' },
 ]
 

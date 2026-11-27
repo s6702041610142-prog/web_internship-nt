@@ -2,20 +2,23 @@ import { useApp } from './AppContext'
 import useReveal from './useReveal'
 import styles from './Research.module.css'
 
-const disciplines = [
+const projects = [
   {
     id: '01',
     featured: true,
+    context: {
+      en: 'At National Telecom · 2026',
+      th: 'ที่ บมจ. โทรคมนาคมแห่งชาติ · 2026',
+    },
     title: {
-      en: 'On-premises LLM deployment & benchmarking',
-      th: 'การติดตั้งและทดสอบประสิทธิภาพโมเดลภาษา (Local LLM) บนเซิร์ฟเวอร์องค์กร',
+      en: 'Local LLM serving on GPU servers',
+      th: 'ให้บริการ Local LLM บนเซิร์ฟเวอร์ GPU',
     },
-    period: { en: 'Weeks 3–4 · NT GPU cluster', th: 'สัปดาห์ที่ 3–4 · คลัสเตอร์ GPU ของ NT' },
     desc: {
-      en: 'Deployed three open-weight models on NT GPU servers with Ollama and compared speed, memory use, and answer quality.',
-      th: 'ติดตั้งโมเดล open-weight 3 ตัวบนเซิร์ฟเวอร์ GPU ของ NT ด้วย Ollama และเปรียบเทียบความเร็ว การใช้หน่วยความจำ และคุณภาพคำตอบ',
+      en: 'Deployed three open-weight models with Ollama on on-premises GPUs and compared speed, memory use, and answer quality.',
+      th: 'ติดตั้งโมเดล open-weight 3 ตัวด้วย Ollama บน GPU ภายในองค์กร และเปรียบเทียบความเร็ว การใช้หน่วยความจำ และคุณภาพคำตอบ',
     },
-    tags: ['Ollama', 'On-prem GPU'],
+    tags: ['Ollama', 'Linux', 'GPU'],
     icon: (
       <svg
         width="18"
@@ -38,78 +41,19 @@ const disciplines = [
   {
     id: '02',
     featured: false,
+    context: {
+      en: 'Personal project',
+      th: 'โปรเจกต์ส่วนตัว',
+    },
     title: {
-      en: 'Quantum circuit simulation',
-      th: 'การจำลองวงจรควอนตัมคอมพิวติ้ง (Quantum Circuit Simulation)',
-    },
-    period: { en: 'Weeks 5–6 · Simulation server', th: 'สัปดาห์ที่ 5–6 · เซิร์ฟเวอร์จำลองควอนตัม' },
-    desc: {
-      en: 'Set up a simulation server and studied superposition, entanglement, and where circuit size hits classical limits.',
-      th: 'ตั้งค่าเซิร์ฟเวอร์จำลอง ศึกษาสถานะซ้อนทับ ความพัวพัน และขีดจำกัดเมื่อวงจรใหญ่ขึ้น',
-    },
-    tags: ['Qubits', 'Entanglement', 'Simulation'],
-    icon: (
-      <svg
-        width="18"
-        height="18"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <circle cx="12" cy="12" r="3" />
-        <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)" />
-        <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)" />
-      </svg>
-    ),
-  },
-  {
-    id: '03',
-    featured: false,
-    title: {
-      en: 'Polymer molecular simulation',
-      th: 'การจำลองพลวัตโมเลกุลพอลิเมอร์ (Polymer Molecular Simulation)',
-    },
-    period: { en: 'Weeks 7–8 · Materials lab', th: 'สัปดาห์ที่ 7–8 · ห้องปฏิบัติการวัสดุศาสตร์' },
-    desc: {
-      en: 'Used a local LLM to prepare simulation parameters for polymer property research.',
-      th: 'ใช้ Local LLM ช่วยเตรียมพารามิเตอร์การจำลองสำหรับงานวิจัยคุณสมบัติพอลิเมอร์',
-    },
-    tags: ['Molecular dynamics', 'AI-assisted'],
-    icon: (
-      <svg
-        width="18"
-        height="18"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2" />
-        <path d="M8.5 2h7" />
-        <path d="M7 16h10" />
-      </svg>
-    ),
-  },
-]
-
-const projects = [
-  {
-    title: {
-      en: 'IoT Earthquake Alert System',
+      en: 'IoT earthquake alert',
       th: 'ระบบแจ้งเตือนแผ่นดินไหว IoT',
     },
-    meta: 'ESP32 · Embedded Web Server',
     desc: {
       en: 'An ESP32 with a vibration sensor that shows live readings and alerts on a built-in web page.',
       th: 'ESP32 ต่อเซนเซอร์วัดแรงสั่น แสดงค่าและแจ้งเตือนผ่านหน้าเว็บในตัว',
     },
+    tags: ['ESP32', 'C/C++', 'Web server'],
     icon: (
       <svg
         width="18"
@@ -127,15 +71,21 @@ const projects = [
     ),
   },
   {
-    title: {
-      en: 'National Robotics Competition',
-      th: 'แข่งขันหุ่นยนต์ระดับชาติ',
+    id: '03',
+    featured: false,
+    context: {
+      en: 'National competition',
+      th: 'การแข่งขันระดับชาติ',
     },
-    meta: 'National Representative · Arduino',
+    title: {
+      en: 'Robotics competition',
+      th: 'แข่งขันหุ่นยนต์',
+    },
     desc: {
-      en: 'Programmed robot motion and sensors in C/C++ on Arduino for a national competition.',
+      en: 'Programmed robot motion and sensors in C/C++ on Arduino as a national-level competitor.',
       th: 'เขียนโปรแกรมควบคุมการเคลื่อนที่และเซนเซอร์ของหุ่นยนต์ด้วย C/C++ บน Arduino ในการแข่งขันระดับชาติ',
     },
+    tags: ['Arduino', 'C/C++'],
     icon: (
       <svg
         width="18"
@@ -157,15 +107,21 @@ const projects = [
     ),
   },
   {
+    id: '04',
+    featured: false,
+    context: {
+      en: 'At National Telecom · 2026',
+      th: 'ที่ บมจ. โทรคมนาคมแห่งชาติ · 2026',
+    },
     title: {
-      en: 'Germany Engineering Study Visit',
-      th: 'ศึกษาดูงานที่เยอรมนี',
+      en: 'Quantum and polymer simulation',
+      th: 'การจำลองควอนตัมและพอลิเมอร์',
     },
-    meta: 'International Study Program',
     desc: {
-      en: 'Visited engineering sites and research facilities in Germany on an international study program.',
-      th: 'ศึกษาดูงานด้านวิศวกรรมและสถาบันวิจัยในประเทศเยอรมนี',
+      en: 'Set up a quantum circuit simulation server and used a local LLM to prepare polymer simulation parameters.',
+      th: 'ตั้งค่าเซิร์ฟเวอร์จำลองวงจรควอนตัม และใช้ Local LLM เตรียมพารามิเตอร์จำลองพอลิเมอร์',
     },
+    tags: ['Quantum circuits', 'Python'],
     icon: (
       <svg
         width="18"
@@ -178,9 +134,9 @@ const projects = [
         strokeLinejoin="round"
         aria-hidden="true"
       >
-        <circle cx="12" cy="12" r="10" />
-        <line x1="2" y1="12" x2="22" y2="12" />
-        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+        <circle cx="12" cy="12" r="3" />
+        <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)" />
+        <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)" />
       </svg>
     ),
   },
@@ -243,31 +199,26 @@ export default function Research() {
     <section id="research" className={styles.section}>
       <div ref={headerRef} className={`${styles.header} reveal`}>
         <div className={styles.sectionMeta}>
-          <span key={lang} className={styles.metaRoll}>{lang === 'th' ? '$ 01 / งานวิจัย' : '$ 01 / Research'}</span>
+          <span key={lang} className={styles.metaRoll}>
+            {lang === 'th' ? '$ 02 / โปรเจกต์' : '$ 02 / Projects'}
+          </span>
         </div>
         <h2 className={styles.title}>
           <span key={lang} className={styles.titleRoll}>
-            {lang === 'th'
-              ? 'งานวิจัยที่ศูนย์นวัตกรรม NT'
-              : 'Research at NT Innovation Center'}
+            {lang === 'th' ? 'โปรเจกต์ที่เลือกมา' : 'Selected projects'}
           </span>
         </h2>
-        <p className={styles.desc}>
-          {lang === 'th'
-            ? 'งานวิจัย 3 ด้านตลอด 8 สัปดาห์ บนฮาร์ดแวร์ภายในองค์กรทั้งหมด'
-            : 'Three tracks over eight weeks, all on on-premises hardware.'}
-        </p>
       </div>
 
       <div ref={gridRef} className={`${styles.grid} reveal`}>
-        {disciplines.map((item) => (
+        {projects.map((item) => (
           <article
             key={item.id}
             className={`${styles.card} ${item.featured ? styles.cardFeatured : ''}`}
           >
             <div className={styles.cardTop}>
               <div className={styles.iconBox}>{item.icon}</div>
-              <span className={styles.period}>{item.period[lang]}</span>
+              <span className={styles.context}>{item.context[lang]}</span>
             </div>
 
             <h3 className={styles.cardTitle}>{item.title[lang]}</h3>
@@ -282,26 +233,6 @@ export default function Research() {
                 </span>
               ))}
             </div>
-          </article>
-        ))}
-      </div>
-
-      <div className={styles.subHeader}>
-        <h3 className={styles.subTitle}>
-          {lang === 'th' ? 'โปรเจกต์อื่น ๆ' : 'Other projects'}
-        </h3>
-      </div>
-
-      <div className={styles.projectGrid}>
-        {projects.map((proj) => (
-          <article key={proj.meta} className={`${styles.card} ${styles.projectCard}`}>
-            <div className={styles.cardTop}>
-              <div className={styles.iconBox}>{proj.icon}</div>
-              <span className={styles.period}>{proj.meta}</span>
-            </div>
-
-            <h4 className={styles.projectTitle}>{proj.title[lang]}</h4>
-            <p className={styles.cardDesc}>{proj.desc[lang]}</p>
           </article>
         ))}
       </div>

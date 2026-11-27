@@ -1,0 +1,206 @@
+.section {
+  padding: 128px 32px;
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+.header {
+  margin-bottom: 64px;
+}
+
+.sectionMeta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+/* Animate UI–inspired rolling text on language swap */
+.titleRoll,
+.metaRoll {
+  display: inline-block;
+  animation: sec-roll 240ms var(--ease-out) both;
+}
+
+@keyframes sec-roll {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .titleRoll,
+  .metaRoll {
+    animation: none;
+  }
+}
+
+.title {
+  font-size: clamp(28px, 3.5vw, 36px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.dossier {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-panel);
+  padding: 28px;
+}
+
+.dossierHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 28px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.orgIdentity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.kmutnbBadge {
+  width: 40px;
+  height: 40px;
+  padding: 4px;
+  border-radius: var(--radius-control);
+  background-color: var(--logo-badge-bg);
+  border: 1px solid var(--border-hairline);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.kmutnbLogo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.orgName {
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.orgSub {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--text-muted);
+}
+
+.gpaxBadge {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--accent);
+  background-color: var(--accent-muted);
+  border: 1px solid var(--accent-border);
+  padding: 4px 10px;
+  border-radius: var(--radius-tag);
+  font-variant-numeric: tabular-nums;
+}
+
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px 32px;
+}
+
+.field {
+  min-width: 0;
+}
+
+.label {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.value {
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.monoValue {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.honoursTitle {
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.honoursList {
+  list-style: none;
+}
+
+.honoursRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 16px;
+  padding: 12px 0;
+}
+
+.honoursRow + .honoursRow {
+  border-top: 1px solid var(--border-hairline);
+}
+
+.honoursName {
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.honoursRole {
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+@media (max-width: 720px) {
+  .section {
+    padding: 88px 24px;
+  }
+  .grid3 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}

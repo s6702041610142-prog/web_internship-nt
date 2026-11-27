@@ -35,15 +35,16 @@ src/
 ├── Hero.jsx          # hero section
 ├── Hero.module.css
 ├── About.jsx         # certificate / internship record
-├── About.module.css
-├── Timeline.jsx      # 8-week journey timeline
+├── Timeline.jsx      # 01 / Experience (NT + IT/Network roles, quote, lab photos)
 ├── Timeline.module.css
-├── Research.jsx      # research tracks, pipeline diagram, other projects
+├── Research.jsx      # 02 / Selected projects & request-flow diagram
 ├── Research.module.css
-├── Skills.jsx        # tools & tech grid
+├── Skills.jsx        # 03 / Grouped skills (AI & RAG, Networking & Security, DevOps)
 ├── Skills.module.css
-├── Gallery.jsx       # lab photos with full-size modal
-├── Gallery.module.css
+├── Education.jsx     # 04 / KMUTNB education & honours
+├── Education.module.css
+├── About.jsx         # 05 / Contact & resume download
+├── About.module.css
 ├── AppContext.jsx    # language (EN/TH) and theme (dark/light) state
 ├── useReveal.js      # scroll-reveal hook
 ├── InteractiveHoverButton.jsx

@@ -1,10 +1,10 @@
 import { AppProvider, useApp } from './AppContext'
 import Navbar from './Navbar'
 import Hero from './Hero'
-import Research from './Research'
 import Timeline from './Timeline'
+import Research from './Research'
 import Skills from './Skills'
-import Gallery from './Gallery'
+import Education from './Education'
 import About from './About'
 import styles from './App.module.css'
 
@@ -16,13 +16,13 @@ function PageContent() {
       <Navbar />
       <main>
         <Hero />
-        <Research />
-        <hr className={styles.divider} />
         <Timeline />
+        <hr className={styles.divider} />
+        <Research />
         <hr className={styles.divider} />
         <Skills />
         <hr className={styles.divider} />
-        <Gallery />
+        <Education />
         <hr className={styles.divider} />
         <About />
       </main>
@@ -38,8 +38,8 @@ function PageContent() {
           </div>
           <span className={styles.footerMeta}>
             {lang === 'th'
-              ? 'มจพ. กรุงเทพฯ (KMUTNB) — ศูนย์นวัตกรรม บมจ. โทรคมนาคมแห่งชาติ (2026)'
-              : "King Mongkut's University of Technology North Bangkok (KMUTNB) — National Telecom PCL Innovation Center (2026)"}
+              ? 'ค.อ.บ. เทคโนโลยีคอมพิวเตอร์ (CED) มจพ. · AI ระบบเครือข่าย และไซเบอร์ซีกูริตี้'
+              : 'B.Ed. Computer Technology (CED), KMUTNB · AI, Networking & Cybersecurity'}
           </span>
         </div>
       </footer>
